@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>30x25m 5-Room VR Mansion</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="scripts/components.js"></script>
+</head>
+
+<body>
+  <a-scene shadow="type: pcfsoft" renderer="antialias: true; colorManagement: true;">
+    <a-assets>
+      <img id="tex-grass" src="assets/grass.png">
+      <img id="tex-wall" src="assets/wall.png">
+      <img id="tex-wood" src="assets/wood.png">
+      <img id="tex-water" src="assets/water.png">
+      <img id="tex-pool-tiles" src="assets/pool_tiles.png">
+      <img id="tex-bath-tiles" src="assets/bathroom_tiles.png">
+      <a-asset-item id="car-model" src="assets/2026_bugatti_tourbillon.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Environment -->
+    <a-sky color="#6cb5d6"></a-sky>
+
+    <!-- Environment Ground (Hole for Pool at World X:-9, Z:5) -->
+    <!-- Grass Back (Z: -100 to 1) -->
+    <a-plane material="src: #tex-grass; repeat: 100 50.5; roughness: 1" rotation="-90 0 0" width="200" height="101"
+      position="0 0 -49.5" shadow="receive: true"></a-plane>
+    <!-- Grass Front (Z: 9 to 100) -->
+    <a-plane material="src: #tex-grass; repeat: 100 45.5; roughness: 1" rotation="-90 0 0" width="200" height="91"
+      position="0 0 54.5" shadow="receive: true"></a-plane>
+    <!-- Grass Left (Z: 1 to 9, X: -100 to -14) -->
+    <a-plane material="src: #tex-grass; repeat: 43 4; roughness: 1" rotation="-90 0 0" width="86" height="8"
+      position="-57 0 5" shadow="receive: true"></a-plane>
+    <!-- Grass Right (Z: 1 to 9, X: -4 to 100) -->
+    <a-plane material="src: #tex-grass; repeat: 52 4; roughness: 1" rotation="-90 0 0" width="104" height="8"
+      position="48 0 5" shadow="receive: true"></a-plane>
+
+    <!-- Lighting -->
+    <a-light type="hemisphere" color="#FFFFFF" groundColor="#404040" intensity="0.4"></a-light>
+    <a-light type="directional" color="#FFF5E6" intensity="0.8" position="15 20 15" castShadow="true"
+      shadow-camera-left="-35" shadow-camera-right="35" shadow-camera-top="35" shadow-camera-bottom="-35"
+      shadow-mapSize="2048"></a-light>
+
+    <!-- Camera Rig -->
+    <a-entity position="-1 1.6 3">
+      <a-camera look-controls wasd-controls="acceleration: 25"></a-camera>
+    </a-entity>
+
+    <!-- Villa Container -->
+    <!-- Entire property starts at Z=-5 relative to world -->
+    <a-entity id="villa" position="0 0 -5">
+
+      <!-- === FLOORS === -->
+      <!-- Living + Kitchen (Left Wing) -->
+      <a-plane material="src: #tex-wood; repeat: 6 12; roughness: 0.8" rotation="-90 0 0" position="-9 0.01 -12.5"
+        width="12" height="25" shadow="receive: true"></a-plane>
+      <!-- Hallway -->
+      <a-plane material="src: #tex-bath-tiles; repeat: 2 10; roughness: 0.4" rotation="-90 0 0"
+        position="-0.5 0.01 -12.5" width="5" height="25" shadow="receive: true"></a-plane>
+      <!-- Office (Right Wing Front) -->
+      <a-plane material="src: #tex-wood; repeat: 6 6; roughness: 0.8" color="#A08C75" rotation="-90 0 0"
+        position="8.5 0.01 -6" width="13" height="12" shadow="receive: true"></a-plane>
+      <!-- Bedroom (Right Wing Back-Left) -->
+      <a-plane material="src: #tex-wood; repeat: 4 6; roughness: 0.9" color="#D3C5B5" rotation="-90 0 0"
+        position="5.5 0.01 -18.5" width="7" height="13" shadow="receive: true"></a-plane>
+      <!-- Bathroom (Right Wing Back-Right) -->
+      <a-plane material="src: #tex-bath-tiles; repeat: 3 6; roughness: 0.2" rotation="-90 0 0" position="12 0.01 -18.5"
+        width="6" height="13" shadow="receive: true"></a-plane>
+
+      <!-- === ROOF === -->
+      <a-box material="src: #tex-wall; repeat: 16 14; roughness: 0.9" position="0 4.1 -12.5" width="34" height="0.2"
+        depth="29" shadow="cast: true; receive: true"></a-box>
+
+      <!-- === OUTER WALLS === -->
+      <!-- Back (-25), Left (-15), Right (15) -->
+      <a-box material="src: #tex-wall; repeat: 15 1; roughness: 0.9" position="0 2 -25" width="30" height="4"
+        depth="0.2" shadow="cast: true"></a-box>
+      <a-box material="src: #tex-wall; repeat: 12.5 1; roughness: 0.9" position="-15 2 -12.5" width="0.2" height="4"
+        depth="25" shadow="cast: true"></a-box>
+      <a-box material="src: #tex-wall; repeat: 12.5 1; roughness: 0.9" position="15 2 -12.5" width="0.2" height="4"
+        depth="25" shadow="cast: true"></a-box>
+
+      <!-- Front Wall (Z=0) -->
+      <!-- Living Room glass facade (X=-15 to -3) -->
+      <a-box color="#333" position="-9 3.9 0" width="12" height="0.2" depth="0.2" shadow="cast: true"></a-box>
+      <a-plane color="#8ce2ff" material="opacity: 0.3; transparent: true; roughness: 0.1; metalness: 0.8"
+        position="-13.5 2 0" width="3" height="3.8"></a-plane>
+      <a-plane color="#8ce2ff" material="opacity: 0.3; transparent: true; roughness: 0.1; metalness: 0.8"
+        position="-10.5 2 0" width="3" height="3.8"></a-plane>
+      <a-plane color="#8ce2ff" material="opacity: 0.3; transparent: true; roughness: 0.1; metalness: 0.8"
+        position="-7.5 2 0" width="3" height="3.8"></a-plane>
+      <a-plane color="#8ce2ff" material="opacity: 0.3; transparent: true; roughness: 0.1; metalness: 0.8"
+        position="-4.5 2 0" width="3" height="3.8"></a-plane>
+      <a-box color="#222" position="-15 2 0" width="0.1" height="4" depth="0.2"></a-box>
+      <a-box color="#222" position="-12 2 0" width="0.1" height="4" depth="0.2"></a-box>
+      <a-box color="#222" position="-9 2 0" width="0.1" height="4" depth="0.2"></a-box>
+      <a-box color="#222" position="-6 2 0" width="0.1" height="4" depth="0.2"></a-box>
+      <a-box color="#222" position="-3 2 0" width="0.1" height="4" depth="0.2"></a-box>
+
+      <!-- Hallway Entrance (X=-3 to 2) Solid with big wooden double doors -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="-0.5 3.5 0" width="5" height="1" depth="0.2"
+        shadow="cast: true"></a-box> <!-- Transom wall -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="-2.5 1.5 0" width="1" height="3" depth="0.2"
+        shadow="cast: true"></a-box> <!-- Left Pillar -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="1.5 1.5 0" width="1" height="3" depth="0.2"
+        shadow="cast: true"></a-box> <!-- Right Pillar -->
+      <!-- Double Wood Doors -->
+      <a-box color="#4A3B2C" roughness="0.9" position="-1.25 1.5 -0.05" width="1.45" height="2.95" depth="0.1"
+        shadow="cast: true"></a-box>
+      <a-box color="#4A3B2C" roughness="0.9" position="0.25 1.5 -0.05" width="1.45" height="2.95" depth="0.1"
+        shadow="cast: true"></a-box>
+
+      <!-- Office Front Wall (X=2 to 15) -->
+      <a-box material="src: #tex-wall; repeat: 6.5 1; roughness: 0.9" position="8.5 2 0" width="13" height="4"
+        depth="0.2" shadow="cast: true"></a-box>
+      <!-- Office Window Cutout (Overlay an opacity plane for a window effect, no physical hole for simplicity but layered in front) -->
+      <a-box color="#444" position="8.5 1 0.1" width="4" height="0.1" depth="0.4" shadow="cast: true"></a-box>
+      <a-plane color="#8ce2ff" material="opacity: 0.6; transparent: true; roughness: 0.1; metalness: 0.8"
+        position="8.5 2 0.12" width="3.8" height="1.8"></a-plane>
+
+
+      <!-- === INNER WALLS === -->
+      <!-- Left Spine (X=-3) separating Hallway from Living/Kitchen -->
+      <!-- Z: 0 to -8 -->
+      <a-box material="src: #tex-wall; repeat: 4 1; roughness: 0.9" position="-3 2 -4" width="0.2" height="4" depth="8"
+        shadow="cast: true"></a-box>
+      <!-- Door to Living: -8 to -11 -> Lintel -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="-3 3.5 -9.5" width="0.2" height="1" depth="3"
+        shadow="cast: true"></a-box>
+      <!-- Z: -11 to -15 -->
+      <a-box material="src: #tex-wall; repeat: 2 1; roughness: 0.9" position="-3 2 -13" width="0.2" height="4" depth="4"
+        shadow="cast: true"></a-box>
+      <!-- Door to Kitchen: -15 to -18 -> Lintel -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="-3 3.5 -16.5" width="0.2" height="1" depth="3"
+        shadow="cast: true"></a-box>
+      <!-- Z: -18 to -25 -->
+      <a-box material="src: #tex-wall; repeat: 3.5 1; roughness: 0.9" position="-3 2 -21.5" width="0.2" height="4"
+        depth="7" shadow="cast: true"></a-box>
+
+      <!-- Right Spine (X=2) separating Hallway from Office/Bedroom -->
+      <!-- Z: 0 to -4 -->
+      <a-box material="src: #tex-wall; repeat: 2 1; roughness: 0.9" position="2 2 -2" width="0.2" height="4" depth="4"
+        shadow="cast: true"></a-box>
+      <!-- Door to Office: -4 to -6 -> Lintel -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="2 3.5 -5" width="0.2" height="1" depth="2"
+        shadow="cast: true"></a-box>
+      <!-- Z: -6 to -13 -->
+      <a-box material="src: #tex-wall; repeat: 3.5 1; roughness: 0.9" position="2 2 -9.5" width="0.2" height="4"
+        depth="7" shadow="cast: true"></a-box>
+      <!-- Door to Bedroom: -13 to -15 -> Lintel -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="2 3.5 -14" width="0.2" height="1" depth="2"
+        shadow="cast: true"></a-box>
+      <!-- Z: -15 to -25 -->
+      <a-box material="src: #tex-wall; repeat: 5 1; roughness: 0.9" position="2 2 -20" width="0.2" height="4" depth="10"
+        shadow="cast: true"></a-box>
+
+      <!-- Partition Office(Front) / Bedroom&Bath(Back): Z=-12. X=2 to 15 -->
+      <a-box material="src: #tex-wall; repeat: 6.5 1; roughness: 0.9" position="8.5 2 -12" width="13" height="4"
+        depth="0.2" shadow="cast: true"></a-box>
+
+      <!-- Partition Bedroom / Bathroom: X=9. Z=-12 to -25 -->
+      <a-box material="src: #tex-wall; repeat: 3 1; roughness: 0.9" position="9 2 -15" width="0.2" height="4" depth="6"
+        shadow="cast: true"></a-box> <!-- Z: -12 to -18 -->
+      <a-box material="src: #tex-wall; roughness: 0.9" position="9 3.5 -19" width="0.2" height="1" depth="2"
+        shadow="cast: true"></a-box> <!-- Door: -18 to -20 -->
+      <a-box material="src: #tex-wall; repeat: 2.5 1; roughness: 0.9" position="9 2 -22.5" width="0.2" height="4"
+        depth="5" shadow="cast: true"></a-box> <!-- Z: -20 to -25 -->
+
+
+      <!-- === ROOM 1: LIVING ROOM === (X: -15 to -3, Z: -12 to 0) -->
+      <a-light type="point" color="#FFF5E6" intensity="0.4" distance="25" shadow="cast: true"
+        position="-9 3.8 -6"></a-light>
+      <!-- Huge Modern Sofa -->
+      <a-entity position="-9 0 -6" shadow="cast: true">
+        <!-- Long back -->
+        <a-box color="#3a3a3a" roughness="0.9" position="0 0.8 -2" width="6" height="0.6" depth="0.4"></a-box>
+        <!-- Seat -->
+        <a-box color="#444444" roughness="0.9" position="0 0.3 -1" width="6" height="0.4" depth="2"></a-box>
+        <!-- L-extension -->
+        <a-box color="#444444" roughness="0.9" position="2.4 0.3 1" width="1.2" height="0.4" depth="2.5"></a-box>
+        <a-box color="#3a3a3a" roughness="0.9" position="2.8 0.8 1" width="0.4" height="0.6" depth="2.5"></a-box>
+      </a-entity>
+      <!-- TV Unit (Left Wall X=-14.8) -->
+      <a-box color="#111" position="-14.8 0.4 -6" width="0.4" height="0.6" depth="5" shadow="cast: true"></a-box>
+      <a-box color="#050505" metalness="0.8" roughness="0.1" position="-14.8 2 -6" width="0.1" height="2.2" depth="4"
+        shadow="cast: true"></a-box>
+      <!-- Coffee Table -->
+      <a-box color="#F0F0F0" metalness="0.3" roughness="0.2" position="-9.5 0.3 -3.5" width="2.4" height="0.1"
+        depth="1.4" shadow="cast: true"></a-box>
+      <!-- Decor Plants -->
+      <a-entity position="-4 0 -1.5" scale="1.5 1.5 1.5">
+        <a-cylinder color="#DDDDDD" position="0 0.4 0" radius="0.3" height="0.8" shadow="cast: true"></a-cylinder>
+        <a-cone color="#2E8B57" position="0 1.2 0" radius-bottom="0.6" height="1.2" shadow="cast: true"></a-cone>
+        <a-cone color="#228B22" position="0.2 1.5 0.2" radius-bottom="0.5" height="1" rotation="20 45 0"
+          shadow="cast: true"></a-cone>
+      </a-entity>
+
+
+      <!-- === ROOM 2: KITCHEN === (X: -15 to -3, Z: -25 to -12) -->
+      <a-light type="point" color="#FFFFFF" intensity="0.4" distance="25" shadow="cast: true"
+        position="-9 3.8 -18.5"></a-light>
+      <!-- Rear Counters (Z=-24.7) -->
+      <a-box color="#2E2E2E" roughness="0.5" position="-9 0.4 -24.7" width="11" height="0.8" depth="0.6"
+        shadow="cast: true"></a-box>
+      <a-box color="#E8E8E8" metalness="0.2" roughness="0.2" position="-9 0.85 -24.7" width="11" height="0.1"
+        depth="0.65" shadow="cast: true"></a-box>
+      <!-- Super Fridge -->
+      <a-box color="#B0C4DE" metalness="0.8" roughness="0.2" position="-14 -0.01 -24.4" width="1.6" height="2.5"
+        depth="1" anchor="bottom" shadow="cast: true"></a-box>
+      <!-- Giant Island -->
+      <a-box color="#333" roughness="0.8" position="-9 0.4 -20" width="8" height="0.8" depth="1.5"
+        shadow="cast: true"></a-box>
+      <a-box color="#FAFAFA" roughness="0.1" position="-9 0.85 -20" width="8.2" height="0.1" depth="1.9"
+        shadow="cast: true"></a-box>
+      <!-- 5 Stools -->
+      <a-entity position="-12 0 -18.5"><a-cylinder color="#222" radius="0.05" height="0.6" position="0 0.3 0"
+          shadow="cast: true"></a-cylinder><a-cylinder color="#fff" radius="0.2" height="0.05"
+          position="0 0.6 0"></a-cylinder></a-entity>
+      <a-entity position="-10.5 0 -18.5"><a-cylinder color="#222" radius="0.05" height="0.6" position="0 0.3 0"
+          shadow="cast: true"></a-cylinder><a-cylinder color="#fff" radius="0.2" height="0.05"
+          position="0 0.6 0"></a-cylinder></a-entity>
+      <a-entity position="-9 0 -18.5"><a-cylinder color="#222" radius="0.05" height="0.6" position="0 0.3 0"
+          shadow="cast: true"></a-cylinder><a-cylinder color="#fff" radius="0.2" height="0.05"
+          position="0 0.6 0"></a-cylinder></a-entity>
+      <a-entity position="-7.5 0 -18.5"><a-cylinder color="#222" radius="0.05" height="0.6" position="0 0.3 0"
+          shadow="cast: true"></a-cylinder><a-cylinder color="#fff" radius="0.2" height="0.05"
+          position="0 0.6 0"></a-cylinder></a-entity>
+      <a-entity position="-6 0 -18.5"><a-cylinder color="#222" radius="0.05" height="0.6" position="0 0.3 0"
+          shadow="cast: true"></a-cylinder><a-cylinder color="#fff" radius="0.2" height="0.05"
+          position="0 0.6 0"></a-cylinder></a-entity>
+
+
+      <!-- === ROOM 3: HOME OFFICE === (X: 2 to 15, Z: -12 to 0) -->
+      <a-light type="point" color="#FFF5E6" intensity="0.4" distance="20" shadow="cast: true"
+        position="8.5 3.8 -6"></a-light>
+      <!-- Executive Desk -->
+      <a-box color="#3e2723" roughness="0.7" position="11 0.75 -6" width="3" height="0.1" depth="1.5"
+        shadow="cast: true"></a-box>
+      <a-box color="#212121" position="10 0.375 -6" width="0.4" height="0.75" depth="1.2" shadow="cast: true"></a-box>
+      <a-box color="#212121" position="12 0.375 -6" width="0.4" height="0.75" depth="1.2" shadow="cast: true"></a-box>
+      <!-- PC setup on desk -->
+      <a-box color="#111" metalness="0.5" position="11 1.1 -6.5" width="1.2" height="0.6" depth="0.05"
+        rotation="-10 0 0" shadow="cast: true"></a-box> <!-- Monitor -->
+      <a-box color="#111" position="11 0.85 -6.5" width="0.2" height="0.3" depth="0.2"></a-box> <!-- Stand -->
+      <a-box color="#333" position="11 0.8 -6" width="0.8" height="0.02" depth="0.3"></a-box> <!-- Keyboard -->
+      <!-- Office Chair -->
+      <a-cylinder color="#222" position="11 0.2 -5" radius="0.05" height="0.4" shadow="cast: true"></a-cylinder>
+      <a-box color="#444" position="11 0.4 -5" width="0.6" height="0.1" depth="0.6" shadow="cast: true"></a-box>
+      <a-box color="#444" position="11 0.8 -4.75" width="0.6" height="0.8" depth="0.1" shadow="cast: true"></a-box>
+      <!-- Massive Bookshelf exactly fitting the right wall (X=14.5) -->
+      <a-box color="#5d4037" roughness="0.9" position="14.5 2 -6" width="0.6" height="4" depth="8"
+        shadow="cast: true"></a-box>
+      <!-- Shelves (cutouts simulated with stripes) -->
+      <a-box color="#3e2723" position="14.1 1 -6" width="0.1" height="0.05" depth="7.8"></a-box>
+      <a-box color="#3e2723" position="14.1 2 -6" width="0.1" height="0.05" depth="7.8"></a-box>
+      <a-box color="#3e2723" position="14.1 3 -6" width="0.1" height="0.05" depth="7.8"></a-box>
+
+
+      <!-- === ROOM 4: BEDROOM === (X: 2 to 9, Z: -25 to -12) -->
+      <a-light type="point" color="#FFA" intensity="0.3" distance="18" shadow="cast: true"
+        position="5.5 3.5 -18.5"></a-light>
+      <!-- Modern Bed (Left Wall X=2.2) -->
+      <a-entity position="3.5 0 -18.5">
+        <a-box color="#4a362b" position="0 0.2 0" width="2.4" height="0.4" depth="2.8" shadow="cast: true"></a-box>
+        <a-box color="#FFFFFF" position="0 0.5 0" width="2.2" height="0.3" depth="2.6" shadow="cast: true"></a-box>
+        <a-box color="#2b1d15" position="-1.1 0.7 0" width="0.2" height="1.4" depth="2.6" shadow="cast: true"></a-box>
+        <!-- Headboard on X- -->
+        <a-box color="#DCDCDC" position="-0.6 0.7 -0.5" width="0.5" height="0.15" depth="0.8"
+          rotation="0 0 -10"></a-box>
+        <a-box color="#DCDCDC" position="-0.6 0.7 0.5" width="0.5" height="0.15" depth="0.8" rotation="0 0 -10"></a-box>
+        <a-box color="#B0C4DE" position="0.3 0.52 0" width="1.6" height="0.3" depth="2.65" shadow="cast: true"></a-box>
+      </a-entity>
+      <!-- Wardrobe Storage (Back Wall Z=-24.5) -->
+      <a-box color="#3e2a22" roughness="0.9" position="5.5 2 -24.5" width="5" height="4" depth="0.8"
+        shadow="cast: true"></a-box>
+
+
+      <!-- === ROOM 5: BATHROOM === (X: 9 to 15, Z: -25 to -12) -->
+      <a-light type="point" color="#FFF" intensity="0.3" distance="15" shadow="cast: true"
+        position="12 3.5 -18.5"></a-light>
+      <!-- Huge Glass Shower in corner X=14 Z=-23 -->
+      <a-plane color="#8ce2ff" material="opacity: 0.2; transparent: true; roughness: 0.1; metalness: 0.6"
+        position="12.5 2 -23.5" rotation="0 90 0" width="3" height="4"></a-plane>
+      <a-plane color="#8ce2ff" material="opacity: 0.2; transparent: true; roughness: 0.1; metalness: 0.6"
+        position="13.75 2 -22" width="2.5" height="4"></a-plane>
+      <!-- Shower frame/head -->
+      <a-box color="#Silver" metalness="0.9" position="14.8 3.5 -23.5" width="0.4" height="0.05" depth="0.4"></a-box>
+      <!-- Toilet -->
+      <a-cylinder color="#FFF" roughness="0.1" position="14 0.2 -15" radius="0.25" height="0.4"
+        shadow="cast: true"></a-cylinder>
+      <a-box color="#FFF" roughness="0.1" position="14.3 0.6 -15" width="0.3" height="0.7" depth="0.4"
+        shadow="cast: true"></a-box>
+      <!-- Vanity Sink & Long Mirror on Partition (Z=-12.2) -->
+      <a-box color="#333" position="12 0.5 -12.3" width="4" height="1" depth="0.6" shadow="cast: true"></a-box>
+      <a-box color="#FFF" roughness="0.1" position="12 1.05 -12.3" width="4.1" height="0.1" depth="0.65"
+        shadow="cast: true"></a-box>
+      <a-cylinder color="#FFF" position="11 1.1 -12.3" radius="0.3" height="0.05"></a-cylinder>
+      <a-cylinder color="#FFF" position="13 1.1 -12.3" radius="0.3" height="0.05"></a-cylinder>
+      <a-plane color="#b0d4e3" material="metalness: 1; roughness: 0" position="12 2 -12.11" width="4" height="1.5"
+        rotation="0 0 0" shadow="receive: false"></a-plane> <!-- Mirror -->
+
+
+      <!-- === OUTSIDE / POOL === -->
+      <a-entity position="-9 0 10">
+        <!-- Extended Deck Piece 1 (Back, towards house) -->
+        <a-plane color="#bdc3c7" roughness="0.8" rotation="-90 0 0" position="0 0.02 -7.5" width="16" height="7"
+          shadow="receive: true"></a-plane>
+        <!-- Deck Piece 2 (Front) -->
+        <a-plane color="#bdc3c7" roughness="0.8" rotation="-90 0 0" position="0 0.02 5.5" width="16" height="3"
+          shadow="receive: true"></a-plane>
+        <!-- Deck Piece 3 (Left) -->
+        <a-plane color="#bdc3c7" roughness="0.8" rotation="-90 0 0" position="-6.5 0.02 0" width="3" height="8"
+          shadow="receive: true"></a-plane>
+        <!-- Deck Piece 4 (Right) -->
+        <a-plane color="#bdc3c7" roughness="0.8" rotation="-90 0 0" position="6.5 0.02 0" width="3" height="8"
+          shadow="receive: true"></a-plane>
+
+        <!-- Pool Walls (going down 1.5m) -->
+        <a-box material="src: #tex-pool-tiles; repeat: 4 1.5" position="-4.9 -0.75 0" width="0.2" height="1.5" depth="8"
+          shadow="receive: true"></a-box>
+        <a-box material="src: #tex-pool-tiles; repeat: 4 1.5" position="4.9 -0.75 0" width="0.2" height="1.5" depth="8"
+          shadow="receive: true"></a-box>
+        <a-box material="src: #tex-pool-tiles; repeat: 5 1.5" position="0 -0.75 -3.9" width="10" height="1.5"
+          depth="0.2" shadow="receive: true"></a-box>
+        <a-box material="src: #tex-pool-tiles; repeat: 5 1.5" position="0 -0.75 3.9" width="10" height="1.5" depth="0.2"
+          shadow="receive: true"></a-box>
+        <a-plane material="src: #tex-pool-tiles; repeat: 8 6" position="0 -1.5 0" rotation="-90 0 0" width="10"
+          height="8" shadow="receive: true"></a-plane>
+
+        <!-- Animated Water -->
+        <a-plane
+          material="src: #tex-water; repeat: 6 5; transparent: true; opacity: 0.85; roughness: 0.1; metalness: 0.3"
+          position="0 -0.2 0" rotation="-90 0 0" width="9.8" height="7.8"
+          water-animation="speedX: 0.015; speedY: 0.015"></a-plane>
+
+        <!-- Sun Loungers -->
+        <a-entity position="6.5 0.1 -1.5" rotation="0 -90 0" shadow="cast: true">
+          <a-box color="#FFF" roughness="0.8" width="0.8" height="0.1" depth="2" position="0 0.1 0"
+            shadow="cast: true"></a-box>
+          <a-box color="#FFF" roughness="0.8" width="0.8" height="0.8" depth="0.1" position="0 0.45 -0.9"
+            rotation="-30 0 0" shadow="cast: true"></a-box>
+        </a-entity>
+        <a-entity position="6.5 0.1 1.5" rotation="0 -90 0" shadow="cast: true">
+          <a-box color="#FFF" roughness="0.8" width="0.8" height="0.1" depth="2" position="0 0.1 0"
+            shadow="cast: true"></a-box>
+          <a-box color="#FFF" roughness="0.8" width="0.8" height="0.8" depth="0.1" position="0 0.45 -0.9"
+            rotation="-30 0 0" shadow="cast: true"></a-box>
+        </a-entity>
+      </a-entity>
+
+      <!-- === SURROUNDING ENVIRONMENT === -->
+      <!-- Parked Bugatti Tourbillon -->
+      <a-entity gltf-model="#car-model" position="12 0 6" rotation="0 -30 0" scale="150 150 150"
+        shadow="cast: true; receive: true"></a-entity>
+
+      <a-entity position="-25 0 15" shadow="cast: true">
+        <a-cylinder color="#5C4033" roughness="0.9" position="0 1 0" radius="0.4" height="2"
+          shadow="cast: true"></a-cylinder>
+        <a-cone color="#228B22" roughness="0.9" position="0 3 0" radius-bottom="2.5" height="5"
+          shadow="cast: true"></a-cone>
+        <a-cone color="#2E8B57" roughness="0.9" position="0 5.5 0" radius-bottom="2" height="4"
+          shadow="cast: true"></a-cone>
+      </a-entity>
+      <a-entity position="25 0 10" shadow="cast: true">
+        <a-cylinder color="#5C4033" roughness="0.9" position="0 1 0" radius="0.4" height="2"
+          shadow="cast: true"></a-cylinder>
+        <a-cone color="#228B22" roughness="0.9" position="0 3 0" radius-bottom="2.5" height="5"
+          shadow="cast: true"></a-cone>
+        <a-cone color="#2E8B57" roughness="0.9" position="0 5.5 0" radius-bottom="2" height="4"
+          shadow="cast: true"></a-cone>
+      </a-entity>
+
+    </a-entity>
+  </a-scene>
+</body>
+
+</html>
